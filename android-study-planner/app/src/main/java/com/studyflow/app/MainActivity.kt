@@ -109,7 +109,7 @@ class MainActivity:ComponentActivity(){
    Spacer(Modifier.height(12.dp))
    Row(verticalAlignment=Alignment.CenterVertically){Text(month.format(DateTimeFormatter.ofPattern("yyyy年 M月",Locale.CHINA)),color=Ink,fontSize=20.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f));TextButton(onClick={month=month.minusMonths(1)}){Text("‹",fontSize=22.sp)};TextButton(onClick={month=month.plusMonths(1)}){Text("›",fontSize=22.sp)}}
    Row(Modifier.fillMaxWidth()){listOf("一","二","三","四","五","六","日").forEach{Text(it,color=Gray,textAlign=TextAlign.Center,modifier=Modifier.weight(1f).padding(vertical=8.dp))}}
-   val cells=(0 until (month.atDay(1).dayOfWeek.value-1)).map<Int,Int?>{null}+(1..month.lengthOfMonth()).map{it}
+   val cells=(0 until (month.atDay(1).dayOfWeek.value-1)).map { null as Int? }+(1..month.lengthOfMonth()).map{it}
    repeat((cells.size+6)/7){r->Row(Modifier.fillMaxWidth()){repeat(7){c->
     val n=cells.getOrNull(r*7+c);val d=n?.let{month.atDay(it)};val checked=d?.toString() in checkins
     Box(Modifier.weight(1f).height(44.dp),contentAlignment=Alignment.Center){if(d!=null)Box(Modifier.size(34.dp).background(if(checked)Green else Color.Transparent,CircleShape).then(if(d==date&&!checked)Modifier.border(1.dp,Green,CircleShape)else Modifier),contentAlignment=Alignment.Center){Text("$n",color=if(checked)Color.White else Ink,fontWeight=if(checked||d==today)FontWeight.Bold else FontWeight.Normal)}}
